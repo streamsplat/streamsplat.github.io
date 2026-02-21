@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-    content="StreamSplat: Towards Online Dynamic 3D Reconstruction from Uncalibrated Video Streams. ICLR 2026.">
+    content="StreamSplat: A fully feed-forward framework that instantly transforms uncalibrated video streams into dynamic 3D Gaussian Splatting representations online, with a 1200× speedup over optimization-based methods. ICLR 2026.">
   <meta name="keywords"
     content="StreamSplat, 3D Gaussian Splatting, dynamic 3D reconstruction, online reconstruction, uncalibrated video, feed-forward, ICLR 2026">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
   <!-- Open Graph -->
   <meta property="og:title" content="StreamSplat: Online Dynamic 3D Reconstruction from Uncalibrated Video Streams">
   <meta property="og:description"
-    content="The first fully feed-forward framework that transforms uncalibrated video streams into dynamic 3D Gaussian Splatting representations in an online manner.">
+    content="A fully feed-forward framework that instantly transforms uncalibrated video streams into dynamic 3D Gaussian Splatting representations in an online manner, with a 1200× speedup over optimization-based methods.">
   <meta property="og:image" content="https://raw.githubusercontent.com/DSL-Lab/StreamSplat/main/assets/teaser.png">
   <meta property="og:type" content="website">
 
@@ -188,28 +188,30 @@
           <div class="abstract-box">
             <div class="content has-text-justified">
               <p>
-                Real-time reconstruction of dynamic 3D scenes from uncalibrated video streams is crucial for numerous
-                real-world applications. However, existing methods struggle to jointly address three key challenges:
-                <b>1)</b> processing uncalibrated inputs in real time,
-                <b>2)</b> accurately modeling dynamic scene evolution, and
-                <b>3)</b> maintaining long-term stability and computational efficiency.
+                Real-time reconstruction of dynamic 3D scenes from uncalibrated video streams demands robust online
+                methods that recover scene dynamics from sparse observations under strict latency and memory
+                constraints. Yet most dynamic reconstruction methods rely on hours of per-scene optimization under
+                full-sequence access, limiting practical deployment.
               </p>
               <p>
-                To this end, we introduce <b><span class="gradient-text">StreamSplat</span></b>, the <em>first</em>
-                fully feed-forward framework that transforms uncalibrated video streams of arbitrary length into dynamic
-                <b>3D Gaussian Splatting</b> (3DGS) representations in an online manner, capable of recovering scene
-                dynamics from temporally local observations.
+                In this work, we introduce <b><span class="gradient-text">StreamSplat</span></b>, a fully
+                feed-forward framework that instantly transforms uncalibrated video streams of arbitrary length into
+                dynamic <b>3D Gaussian Splatting</b> (3DGS) representations in an online manner.
               </p>
               <p>
-                We propose two key technical innovations: a <b>probabilistic sampling mechanism</b> in the static
-                encoder for 3DGS position prediction, and a <b>bidirectional deformation field</b> in the dynamic
-                decoder that enables robust and efficient dynamic modeling.
+                It is achieved via three key technical innovations:
+                <b>1)</b> a <b>probabilistic sampling mechanism</b> that robustly predicts 3D Gaussians from
+                uncalibrated inputs;
+                <b>2)</b> a <b>bidirectional deformation field</b> that yields reliable associations across frames
+                and mitigates long-term error accumulation;
+                <b>3)</b> an <b>adaptive Gaussian fusion</b> operation that propagates persistent Gaussians while
+                handling emerging and vanishing ones.
               </p>
               <p>
-                Extensive experiments on static and dynamic benchmarks demonstrate that
-                <span class="gradient-text"><b>StreamSplat</b></span> consistently outperforms prior works in both
-                reconstruction quality and dynamic scene modeling, while uniquely supporting online reconstruction
-                of arbitrarily long video streams. 🚀
+                Extensive experiments on standard dynamic and static benchmarks demonstrate that
+                <span class="gradient-text"><b>StreamSplat</b></span> achieves state-of-the-art reconstruction
+                quality and dynamic scene modeling. Uniquely, our method supports the online reconstruction of
+                arbitrarily long video streams with a <b>1200×</b> speedup over optimization-based methods. 🚀
               </p>
             </div>
           </div>
