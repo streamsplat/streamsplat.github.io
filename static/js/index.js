@@ -69,11 +69,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ---- Video showcase scene-pill switching ----
+  document.querySelectorAll('.scene-pills').forEach(pillGroup => {
+    const group = pillGroup.dataset.group;
+    const showcase = pillGroup.closest('.video-showcase');
+    const videos = showcase.querySelectorAll('.showcase-video');
+    const pills = pillGroup.querySelectorAll('.scene-pill');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const idx = pill.dataset.index;
+
+        // Pause all videos in this group, show the selected one
+        videos.forEach(v => {
+          v.classList.remove('active');
+          v.pause();
+          v.removeAttribute('data-autoplay');
+        });
+        pills.forEach(p => p.classList.remove('active'));
+
+        const target = showcase.querySelector(`.showcase-video[data-index="${idx}"]`);
+        target.classList.add('active');
+        target.setAttribute('data-autoplay', '');
+        target.play().catch(() => {});
+        pill.classList.add('active');
+      });
+    });
+  });
+
+  // ---- Click-to-play/pause overlay for showcase videos ----
+  document.querySelectorAll('.video-showcase .video-card').forEach(card => {
+    // Create overlay element
+    const overlay = document.createElement('div');
+    overlay.className = 'video-play-overlay';
+    overlay.innerHTML = '<div class="play-icon">▶</div>';
+    card.appendChild(overlay);
+    const icon = overlay.querySelector('.play-icon');
+
+    card.addEventListener('click', () => {
+      const video = card.querySelector('.showcase-video.active');
+      if (!video) return;
+
+      if (video.paused) {
+        video.play().catch(() => {});
+        icon.innerHTML = '▶';
+      } else {
+        video.pause();
+        icon.innerHTML = '❚❚';
+      }
+
+      // Flash the icon briefly
+      icon.classList.remove('fade-out');
+      icon.classList.add('flash');
+      setTimeout(() => {
+        icon.classList.add('fade-out');
+        icon.classList.remove('flash');
+      }, 400);
+    });
+  });
+
   // ---- Auto-play videos when they enter the viewport ----
   const videoObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const video = entry.target;
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && video.classList.contains('active')) {
         video.play().catch(() => {}); // Silently fail if autoplay is blocked
       } else {
         video.pause();

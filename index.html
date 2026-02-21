@@ -276,48 +276,95 @@
        VIDEO RESULTS
        ============================================================ -->
   <section class="section" id="videos">
-    <div class="container is-max-widescreen">
+    <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered fade-in">Video Results</h2>
-      <p class="has-text-centered fade-in" style="color: #666; margin-bottom: 1.5rem;">
-        <span class="gradient-text"><b>StreamSplat</b></span> reconstructs dynamic 3D Gaussian scenes from monocular
-        videos in real time. Below are several reconstruction and interpolation results.
+      <p class="has-text-centered fade-in" style="color: #666; margin-bottom: 2rem;">
+        Qualitative comparisons of <span class="gradient-text"><b>StreamSplat</b></span> against competing methods, and demonstrations of 3D Gaussian point tracking.
       </p>
 
-      <div class="video-grid fade-in">
-
-        <div class="video-card">
-          <video controls loop muted playsinline data-autoplay>
-            <source src="https://github.com/user-attachments/assets/d72b75de-e07a-4d81-a23f-f85e99c9bd05"
-              type="video/mp4">
-          </video>
-          <div class="video-caption">Dynamic Scene Reconstruction #1</div>
+      <!-- ── DAVIS Comparisons ── -->
+      <div class="video-subsection fade-in">
+        <h3 class="video-subsection-title">
+          <span class="dataset-badge davis">DAVIS</span>
+          Method Comparison — Dynamic Scenes
+        </h3>
+        <p class="video-subsection-desc">
+          Side-by-side comparisons on the <b>DAVIS</b> dynamic video benchmark against competing methods.
+        </p>
+        <div class="video-showcase">
+          <div class="scene-pills" data-group="davis">
+            <button class="scene-pill active" data-index="0">Scene 1</button>
+            <button class="scene-pill" data-index="1">Scene 2</button>
+            <button class="scene-pill" data-index="2">Scene 3</button>
+          </div>
+          <div class="video-card">
+            <video class="showcase-video active" loop muted playsinline data-autoplay data-index="0" data-group="davis">
+              <source src="./assets/video_1_davis.mp4" type="video/mp4">
+            </video>
+            <video class="showcase-video" loop muted playsinline data-index="1" data-group="davis">
+              <source src="./assets/video_2_davis.mp4" type="video/mp4">
+            </video>
+            <video class="showcase-video" loop muted playsinline data-index="2" data-group="davis">
+              <source src="./assets/video_3_davis.mp4" type="video/mp4">
+            </video>
+          </div>
         </div>
-
-        <div class="video-card">
-          <video controls loop muted playsinline data-autoplay>
-            <source src="https://github.com/user-attachments/assets/d975b425-1e4c-4dc9-8398-0a1a43d50e67"
-              type="video/mp4">
-          </video>
-          <div class="video-caption">Dynamic Scene Reconstruction #2</div>
-        </div>
-
-        <div class="video-card">
-          <video controls loop muted playsinline data-autoplay>
-            <source src="https://github.com/user-attachments/assets/d2a064f5-f4d7-46c4-8a3a-28fcb8679df5"
-              type="video/mp4">
-          </video>
-          <div class="video-caption">Dynamic Scene Reconstruction #3</div>
-        </div>
-
-        <div class="video-card">
-          <video controls loop muted playsinline data-autoplay>
-            <source src="https://github.com/user-attachments/assets/466a222d-f3b5-447a-84c0-a47538071c05"
-              type="video/mp4">
-          </video>
-          <div class="video-caption">Dynamic Scene Reconstruction #4</div>
-        </div>
-
       </div>
+
+      <!-- ── RealEstate10K Comparisons ── -->
+      <div class="video-subsection fade-in">
+        <h3 class="video-subsection-title">
+          <span class="dataset-badge re10k">RE10K</span>
+          Method Comparison — Static Scenes
+        </h3>
+        <p class="video-subsection-desc">
+          Side-by-side comparisons on the <b>RealEstate10K</b> static-scene benchmark against competing methods.
+        </p>
+        <div class="video-showcase">
+          <div class="scene-pills" data-group="re10k">
+            <button class="scene-pill active" data-index="0">Scene 1</button>
+            <button class="scene-pill" data-index="1">Scene 2</button>
+            <button class="scene-pill" data-index="2">Scene 3</button>
+          </div>
+          <div class="video-card">
+            <video class="showcase-video active" loop muted playsinline data-autoplay data-index="0" data-group="re10k">
+              <source src="./assets/video_4_re10k.mp4" type="video/mp4">
+            </video>
+            <video class="showcase-video" loop muted playsinline data-index="1" data-group="re10k">
+              <source src="./assets/video_5_re10k.mp4" type="video/mp4">
+            </video>
+            <video class="showcase-video" loop muted playsinline data-index="2" data-group="re10k">
+              <source src="./assets/video_6_re10k.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Gaussian Point Tracking ── -->
+      <div class="video-subsection fade-in">
+        <h3 class="video-subsection-title">
+          <span class="dataset-badge tracking">Tracking</span>
+          3D Gaussian Point Tracking
+        </h3>
+        <p class="video-subsection-desc">
+          <span class="gradient-text"><b>StreamSplat</b></span> enables tracking individual 3D Gaussian points across frames, demonstrating temporally consistent scene-level correspondence.
+        </p>
+        <div class="video-showcase">
+          <div class="scene-pills" data-group="tracking">
+            <button class="scene-pill active" data-index="0">Single Gaussian Tracking</button>
+            <button class="scene-pill" data-index="1">Multiple Gaussian Tracking</button>
+          </div>
+          <div class="video-card">
+            <video class="showcase-video active" loop muted playsinline data-autoplay data-index="0" data-group="tracking">
+              <source src="./assets/video_7_tracking.mp4" type="video/mp4">
+            </video>
+            <video class="showcase-video" loop muted playsinline data-index="1" data-group="tracking">
+              <source src="./assets/video_8_tracking.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 

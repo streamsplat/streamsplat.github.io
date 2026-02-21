@@ -184,6 +184,146 @@ body {
   background: #fafafa;
 }
 
+/* Video subsection layout */
+.video-subsection {
+  margin-bottom: 3rem;
+}
+
+.video-subsection-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.video-subsection-desc {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  max-width: 800px;
+}
+
+.dataset-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.dataset-badge.davis {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+}
+
+.dataset-badge.re10k {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+
+.dataset-badge.tracking {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+/* Video showcase — single large video with scene pills */
+.video-showcase {
+  margin-top: 0.5rem;
+}
+
+.video-showcase .video-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.video-play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.video-play-overlay .play-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.video-play-overlay .play-icon.flash {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.video-play-overlay .play-icon.fade-out {
+  opacity: 0;
+  transform: scale(1.1);
+}
+
+.video-showcase .showcase-video {
+  display: none;
+  width: 100%;
+  border-radius: 0 0 12px 12px;
+  aspect-ratio: 1764 / 1080;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-showcase .showcase-video.active {
+  display: block;
+}
+
+.scene-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid #eee;
+}
+
+.scene-pill {
+  border: none;
+  background: #e8e8e8;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.scene-pill:hover {
+  background: #d0d0d0;
+  color: #333;
+}
+
+.scene-pill.active {
+  background: linear-gradient(135deg, #00b4d8, #7209b7);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(114, 9, 183, 0.25);
+}
+
 /* ---------- Pipeline figure ---------- */
 .pipeline-figure {
   position: relative;
